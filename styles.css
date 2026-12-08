@@ -3818,3 +3818,27 @@ body.front-page #hub .section-intro h2,
     font-size: 1.23rem;
   }
 }
+
+/* White page background on index, Works and Hub */
+body.front-page,
+body.works-page,
+body.hub-index-page {
+  background: #fff;
+}
+
+body.front-page .front-page__content > section::before,
+body.front-page .trip-section::before {
+  background: #fff;
+}
+
+body.front-page .manifesto-section,
+body.works-page .works-section {
+  background: #fff;
+  box-shadow: none;
+}
+
+/* Index: Works & Experience Hub card titles match the Works intro Korean size */
+body.front-page #works .article-card h3,
+body.front-page #hub .article-card h3 {
+  font-size: 1.625rem;        /* 26px, same as the intro heading */
+}
