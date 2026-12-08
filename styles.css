@@ -3842,3 +3842,22 @@ body.front-page #works .article-card h3,
 body.front-page #hub .article-card h3 {
   font-size: 1.625rem;        /* 26px, same as the intro heading */
 }
+
+/* Works board (block view): title uses the same font as the subtitle below, at 80% size */
+[data-board-view="grid"] .board-list--works .works-card h3 {
+  font-family: inherit;
+  font-size: clamp(1.52rem, 2.16vw, 2.08rem);
+}
+
+/* Hub board (block view): title size matches the Works board */
+[data-board-view="grid"] .board-list--hub .article-card h3 {
+  font-family: inherit;
+  font-size: clamp(1.52rem, 2.16vw, 2.08rem);
+}
+
+@media (max-width: 760px) {
+  [data-board-view="grid"] .board-list--works .works-card h3,
+  [data-board-view="grid"] .board-list--hub .article-card h3 {
+    font-size: 1.48rem;
+  }
+}
