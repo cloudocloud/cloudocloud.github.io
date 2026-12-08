@@ -1,6 +1,3 @@
----
----
-{%- assign home_hub_posts = site.hub | where: "section", "articles" | sort: "date" | reverse -%}
 <!DOCTYPE html>
 <html lang="ko">
   <head>
@@ -149,10 +146,7 @@
           <section class="works-section" id="works" data-reveal>
             <div class="section-intro">
               <p class="section-label">Works</p>
-              <div>
-                <h2>현장 한가운데에서 맥락을 읽고, 사람들을 통해 답을 찾아갑니다.</h2>
-                <p class="section-intro__en">Reading context from within the field, finding answers through people.</p>
-              </div>
+              <h2>A leading portfolio from eye-level details to wide cultural context.</h2>
             </div>
 
             <div class="works-grid">
@@ -200,30 +194,31 @@
             <div class="section-intro">
               <p class="section-label">Experience Hub</p>
               <div>
-                <h2>여행과 실천 속에서 모은 에세이, 현장 노트, 출판 기록을 엮은 아카이브입니다.</h2>
-                <p class="section-intro__en">An editorial archive of essays, field notes, and publication records gathered through travel and practice.</p>
+                <h2>An editorial archive of essays, field notes, and publication records gathered through travel and practice.</h2>
+                <p class="section-intro__support">
+                  Enter the reading room through articles, publications, and shorter notes. The Experience Hub is where observations become texts, and projects expand into context.
+                </p>
               </div>
             </div>
 
-            <div class="works-grid hub-home-grid">
-{%- for post in home_hub_posts limit: 4 %}
-              {%- assign c = post.card %}
-              <a class="article-card{% if forloop.index <= 2 %} article-card--oval{% endif %}" href=".{{ post.url }}" data-reveal data-parallax data-depth="{{ forloop.index | times: 0.02 | plus: 0.06 }}">
-                <img loading="lazy" class="article-card__image" src="{{ c.image | default: post.cover.image }}" alt="{{ c.alt | default: post.cover.alt | escape }}" />
-                {% if c.tag %}<div class="article-card__tags">
-                  <span class="article-card__tag">{{ c.tag | escape }}</span>
-                </div>{% endif %}
-                <h3>{{ c.title | default: post.title | escape }}</h3>
-                {% if c.summary %}<p>{{ c.summary | escape }}</p>{% endif %}
+            <div class="experience-hub-grid">
+              <a class="experience-hub-card" href="./hub.html#articles">
+                <span class="experience-hub-card__eyebrow">Articles</span>
+                <h3>리서치와 걷기, 관찰을 통해 쌓인 긴 호흡의 에세이와 사유를 모았습니다.</h3>
+                <p>Longer essays and reflections shaped by research, walking, and observation.</p>
               </a>
-{%- endfor %}
+              <a class="experience-hub-card" href="./hub.html#publications">
+                <span class="experience-hub-card__eyebrow">Publications</span>
+                <h3>에디토리얼 실천의 기록으로 남겨진 외부 원고와 출판 지면 작업을 모았습니다.</h3>
+                <p>External writing and published features gathered as a record of editorial practice.</p>
+              </a>
             </div>
           </section>
 
           <section class="trip-section" id="trip" data-reveal data-parallax-group>
             <div class="trip-copy" data-parallax data-depth="0.1">
               <p class="section-label">Trip</p>
-              <h2>도시와 사람들 사이에서, 감각을 넓혀온 시간들</h2>
+              <h2>도시와 사람들 사이에서,<br />감각을 넓혀온 시간들</h2>
               <p class="trip-copy__subtitle">Between cities and people, a journey that has expanded the senses.</p>
               <div class="trip-stats">
                 <div>
