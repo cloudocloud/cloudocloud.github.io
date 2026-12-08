@@ -293,10 +293,7 @@ function setupHubPublicationsPagination() {
   }
 
   const cards = Array.from(publicationGrid.querySelectorAll(".article-card"));
-  cards.forEach((card, index) => {
-    card.dataset.boardNo = String(index + 1).padStart(2, "0");
-  });
-  const publicationsPerPage = 8;
+  const publicationsPerPage = 4;
   const totalPages = Math.ceil(cards.length / publicationsPerPage);
 
   if (!cards.length || totalPages <= 1) {
@@ -588,13 +585,10 @@ async function loadHomeHubFeed() {
       .filter(Boolean)
       .reverse();
 
-    // hub.html lists posts newest first (generated from the CMS), publications before other sections.
-    const publicationCardHrefs = [
-      ...parsed.querySelectorAll("[data-publication-grid] a.article-card[href]"),
-      ...parsed.querySelectorAll(".hub-page a.article-card[href]")
-    ]
+    const publicationCardHrefs = Array.from(parsed.querySelectorAll(".hub-page a.article-card[href]"))
       .map((item) => item.getAttribute("href"))
-      .filter(Boolean);
+      .filter(Boolean)
+      .reverse();
 
     latestNoteHrefs.forEach(pushHref);
     publicationCardHrefs.forEach(pushHref);
@@ -711,70 +705,6 @@ function setupWorksArchive() {
 
   syncWorksFilterButtons();
   applyWorksArchive();
-}
-
-function setupBoardViewToggles() {
-  const toggles = Array.from(document.querySelectorAll("[data-view-toggle]"));
-  const boards = Array.from(document.querySelectorAll("[data-board-view-switchable]"));
-
-  if (!toggles.length || !boards.length) {
-    return;
-  }
-
-  const storageKey = "cloudocloud:board-view";
-  let savedView = null;
-
-  try {
-    savedView = window.localStorage.getItem(storageKey);
-  } catch (error) {
-    savedView = null;
-  }
-
-  const applyView = (view) => {
-    boards.forEach((board) => {
-      board.dataset.boardView = view;
-    });
-    toggles.forEach((toggle) => {
-      toggle.querySelectorAll("[data-view]").forEach((button) => {
-        button.setAttribute("aria-pressed", button.dataset.view === view ? "true" : "false");
-      });
-    });
-  };
-
-  applyView(savedView === "list" ? "list" : "grid");
-
-  toggles.forEach((toggle) => {
-    toggle.addEventListener("click", (event) => {
-      const button = event.target.closest("[data-view]");
-
-      if (!button) {
-        return;
-      }
-
-      applyView(button.dataset.view);
-
-      try {
-        window.localStorage.setItem(storageKey, button.dataset.view);
-      } catch (error) {
-        // Private browsing: the choice just isn't remembered.
-      }
-    });
-  });
-}
-
-function colorBoardTags() {
-  const palette = ["#a9c8e8", "#86a98f", "#c3bde3", "#d8b48a", "#d9a1a1", "#9cc5bf", "#b9b08c"];
-
-  document.querySelectorAll(".board-list .article-card__tag").forEach((tag) => {
-    const label = tag.textContent.trim().toLowerCase();
-    let hash = 0;
-
-    for (const char of label) {
-      hash = (hash * 31 + char.codePointAt(0)) >>> 0;
-    }
-
-    tag.style.setProperty("--tag-dot", palette[hash % palette.length]);
-  });
 }
 
 function setupWorksFilterAccordions() {
@@ -1253,8 +1183,6 @@ if (slides.length) {
   restartAutoplay();
 }
 
-setupBoardViewToggles();
-colorBoardTags();
 setupWorksArchive();
 setupWorksFilterAccordions();
 setupHubCarousel();
