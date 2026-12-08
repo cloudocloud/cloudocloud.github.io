@@ -1,0 +1,49 @@
+{%- for b in include.blocks -%}
+{%- case b.type -%}
+{%- when "summary" %}
+        {% if b.style == "lead" -%}
+        <p class="article-page__summary">{{ b.body | markdownify | remove: "<p>" | remove: "</p>" | strip }}</p>
+        {%- else -%}
+        <div class="article-page__summary{% if b.style == 'bilingual' %} article-page__summary--bilingual{% endif %}">
+          {{ b.body | markdownify }}
+        </div>
+        {%- endif %}
+{%- when "text" %}
+        <section class="article-page__section">
+          {% if b.heading %}<h2>{{ b.heading | escape }}{% if b.heading_sub %} <span>{{ b.heading_sub | escape }}</span>{% endif %}</h2>{% endif %}
+          {% if b.figures_position == "before" %}{% for f in b.figures %}{% include figure.html f=f %}{% endfor %}{% endif %}
+          {% if b.body %}<div class="article-page__body">
+            {{ b.body | markdownify }}
+          </div>{% endif %}
+          {% unless b.figures_position == "before" %}{% for f in b.figures %}{% include figure.html f=f %}{% endfor %}{% endunless %}
+          {% if b.gallery.size > 0 %}<div class="article-page__gallery article-page__gallery--two">
+            {% for f in b.gallery %}{% include figure.html f=f plain=true %}{% endfor %}
+          </div>{% endif %}
+        </section>
+{%- when "note" %}
+        <section class="article-page__section article-page__section--preface">
+          <div class="article-page__note">
+            {% if b.kicker %}<p class="article-page__note-kicker">{{ b.kicker | escape }}</p>{% endif %}
+            {% if b.heading %}<h2>{{ b.heading | escape }}{% if b.heading_sub %} <span>{{ b.heading_sub | escape }}</span>{% endif %}</h2>{% endif %}
+            <div class="article-page__body">
+              {{ b.body | markdownify }}
+            </div>
+          </div>
+        </section>
+{%- when "gallery" %}
+        <div class="article-page__gallery article-page__gallery--two{% if b.intro %} article-page__gallery--summary-intro{% endif %}">
+          {% for f in b.images %}{% include figure.html f=f plain=true %}{% endfor %}
+        </div>
+{%- when "figure" %}
+        {% include figure.html f=b %}
+{%- when "credits" %}
+        <section class="article-page__section article-page__credits">
+          <div class="article-page__body">
+            {% if b.title %}<p class="article-page__credits-title">{{ b.title | escape }}</p>{% endif %}
+            {{ b.body | markdownify }}
+          </div>
+        </section>
+{%- when "html" %}
+        {{ b.code }}
+{%- endcase -%}
+{%- endfor -%}

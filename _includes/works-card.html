@@ -1,0 +1,34 @@
+{%- assign p = include.post -%}
+{%- assign c = p.card -%}
+            <a
+              class="article-card works-card"
+              href=".{{ p.url }}"
+              data-title="{{ p.title_en | default: p.subtitle | default: p.title | escape }}"
+              data-year="{{ p.year }}"
+              data-area="{{ p.filters.area }}"
+              data-role="{{ p.filters.role }}"
+              data-location="{{ p.filters.location }}"
+              data-state="{{ p.filters.state }}"
+            >
+              {%- assign img = c.image | default: p.cover.image -%}
+              {%- assign alt = c.alt | default: p.cover.alt -%}
+              {% if c.video %}
+              <video class="article-card__image{% if c.align_left %} article-card__image--align-left{% endif %}" src="{{ c.video }}" poster="{{ img }}" muted playsinline preload="metadata" aria-label="{{ alt | escape }}"></video>
+              {%- else %}
+              <img loading="lazy" class="article-card__image{% if c.align_left %} article-card__image--align-left{% endif %}" src="{{ img }}" alt="{{ alt | escape }}" />
+              {%- endif %}
+              <div class="article-card__tags">
+                {% for t in c.tags %}<span class="article-card__tag">{{ t | escape }}</span>
+                {% endfor %}
+              </div>
+              <div class="article-card__title-row">
+                <h3>{{ c.title | default: p.title | escape }}</h3>
+                {%- assign sub = c.subtitle | default: p.subtitle -%}{%- if c.hide_subtitle -%}{%- assign sub = nil -%}{%- endif -%}
+                {% if sub %}
+                <p class="article-card__subtitle article-card__subtitle--title">{{ sub | escape }}</p>{% endif %}
+              </div>
+              <div class="works-card__meta">
+                <span>{{ p.location_label | escape }}</span>
+                <span>{{ p.period_label | default: p.year }}</span>
+              </div>
+            </a>
