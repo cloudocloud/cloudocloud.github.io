@@ -928,17 +928,98 @@ const tripsData = [
   { country: "Taiwan",      city: "Taitung",      type: "field trip", purpose: "research", year: 2004, lat: 23.0105,  lon: 121.0204  }
 ];
 
-const globePins = tripsData;
+/* Globe data: read live from the WalkNTalk site (walkntalkppl.github.io/js/data.js).
+   If it cannot be loaded, the globe falls back to tripsData above. */
+const WALKNTALK_DATA_URL = "https://walkntalkppl.github.io/js/data.js";
+const WALKNTALK_REGION_LABELS = {
+  europe: "Europe",
+  sea: "Southeast Asia",
+  eastasia: "East Asia",
+  korea: "Korea"
+};
+const fallbackTypeColors = {
+  "field trip": "#f2a17c",
+  "event": "#ffcf70"
+};
 
-function setupSatelliteGlobes() {
+async function loadWalkntalkData() {
+  const controller = new AbortController();
+  const timer = window.setTimeout(() => controller.abort(), 6000);
+  try {
+    const response = await fetch(WALKNTALK_DATA_URL, { signal: controller.signal, cache: "no-cache" });
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const source = await response.text();
+    // data.js only declares constants; evaluate it in its own scope and pick them out.
+    const data = new Function(
+      `${source}\nreturn {
+        cities: typeof CITIES !== "undefined" ? CITIES : null,
+        routes: typeof ROUTES !== "undefined" ? ROUTES : null,
+        regions: typeof REGION_META !== "undefined" ? REGION_META : null
+      };`
+    )();
+    const cities = Array.isArray(data.cities)
+      ? data.cities.filter((c) => c && Number.isFinite(c.lat) && Number.isFinite(c.lon))
+      : [];
+    if (!cities.length) throw new Error("no cities");
+    return { cities, routes: Array.isArray(data.routes) ? data.routes : [], regions: data.regions || {} };
+  } finally {
+    window.clearTimeout(timer);
+  }
+}
+
+function updateTripStats({ countries, cities, trips }) {
+  const values = document.querySelectorAll(".trip-stats strong");
+  [countries, cities, trips].forEach((value, i) => {
+    if (values[i] && Number.isFinite(value)) values[i].textContent = String(value);
+  });
+}
+
+function renderGlobeLegend(items) {
+  const legend = document.querySelector(".trip-globe-legend");
+  if (!legend) return;
+  legend.replaceChildren(
+    ...items.map(({ label, color }) => {
+      const item = document.createElement("span");
+      item.className = "trip-globe-legend__item";
+      const dot = document.createElement("i");
+      dot.className = "trip-globe-legend__dot";
+      dot.style.background = color;
+      item.append(dot, document.createTextNode(label));
+      return item;
+    })
+  );
+}
+
+async function setupGlobeData() {
+  try {
+    const { cities, routes, regions } = await loadWalkntalkData();
+    const colorOf = (region) => (regions[region] && regions[region].markerColor) || "#f2a17c";
+    const pins = cities.map((c) => ({ ...c, color: colorOf(c.region) }));
+    const regionKeys = [...new Set(cities.map((c) => c.region))];
+    const order = Object.keys(regions);
+    regionKeys.sort((a, b) => order.indexOf(a) - order.indexOf(b));
+    renderGlobeLegend(
+      regionKeys.map((key) => ({
+        label: WALKNTALK_REGION_LABELS[key] || (regions[key] && regions[key].label) || key,
+        color: colorOf(key)
+      }))
+    );
+    updateTripStats({
+      countries: new Set(cities.map((c) => c.country)).size,
+      cities: new Set(cities.map((c) => c.city)).size,
+      trips: routes.length || undefined
+    });
+    setupSatelliteGlobes(pins);
+  } catch (error) {
+    console.warn("WalkNTalk data unavailable, using built-in globe data.", error);
+    setupSatelliteGlobes(tripsData.map((d) => ({ ...d, color: fallbackTypeColors[d.type] })));
+  }
+}
+
+function setupSatelliteGlobes(globePins) {
   if (!globeScenes.length || typeof window.Globe !== "function") {
     return;
   }
-
-  const typeColors = {
-    "field trip": "#f2a17c",
-    "event": "#ffcf70"
-  };
 
   globeScenes.forEach((element) => {
     const globe = window
@@ -957,7 +1038,7 @@ function setupSatelliteGlobes() {
       .pointAltitude(0.015)
       .pointRadius(0.44)
       .pointResolution(18)
-      .pointColor((d) => typeColors[d.type]);
+      .pointColor((d) => d.color);
 
     const controls = globe.controls();
     controls.autoRotate = true;
@@ -1260,7 +1341,7 @@ setupWorksFilterAccordions();
 setupHubCarousel();
 setupHubPublicationsPagination();
 loadHomeHubFeed();
-setupSatelliteGlobes();
+setupGlobeData();
 
 setupScrollReveal();
 fitArticleCardTitles();
