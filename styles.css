@@ -3679,14 +3679,16 @@ body.front-page .section-intro h2 {
   }
 }
 
-/* Hub page title: same size as the index manifesto heading */
-.hub-landing h1 {
+/* Hub & Works page titles: same size as the index manifesto heading */
+.hub-landing h1,
+.works-hero h1 {
   font-size: clamp(2.2rem, 5vw, 3.5rem);
   line-height: 1.152;
 }
 
 @media (max-width: 760px) {
-  .hub-landing h1 {
+  .hub-landing h1,
+  .works-hero h1 {
     font-size: clamp(2.2rem, 5vw, 3.5rem);
   }
 }
@@ -3843,16 +3845,17 @@ body.front-page #hub .article-card h3 {
   font-size: 1.625rem;        /* 26px, same as the intro heading */
 }
 
-/* Works board (block view): title uses the same font as the subtitle below, at 80% size */
-[data-board-view="grid"] .board-list--works .works-card h3 {
-  font-family: inherit;
-  font-size: clamp(1.52rem, 2.16vw, 2.08rem);
-}
-
-/* Hub board (block view): title size matches the Works board */
+/* Works & Hub boards (block view): title font matches the index Works / Experience Hub card titles */
+[data-board-view="grid"] .board-list--works .works-card h3,
 [data-board-view="grid"] .board-list--hub .article-card h3 {
-  font-family: inherit;
+  font-family: "Pretendard", "Manrope", sans-serif;
   font-size: clamp(1.52rem, 2.16vw, 2.08rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 760px) {
@@ -3860,4 +3863,29 @@ body.front-page #hub .article-card h3 {
   [data-board-view="grid"] .board-list--hub .article-card h3 {
     font-size: 1.48rem;
   }
+}
+
+/* Hub: no curved top line above the News section */
+.hub-collection#news {
+  border-top: 0;
+  border-radius: 0;
+}
+
+/* Works page: alignment and spacing match the Hub page */
+.works-page .detail-main {
+  gap: 26px;
+}
+
+.works-page .works-hero {
+  padding: 56px 34px 42px;   /* same as .hub-landing */
+}
+
+.works-page .works-hero .section-label {
+  font-size: 0.92rem;        /* same as the Hub page label */
+  color: var(--subtle);
+}
+
+body.works-page .works-archive,
+body.works-page .works-section.works-archive {
+  padding: 34px 0 8px;       /* same as .hub-collection: content starts at the page edge */
 }
