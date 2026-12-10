@@ -689,6 +689,7 @@ body.front-page main {
   display: grid;
   grid-template-columns: 220px minmax(0, 1fr);
   gap: 34px;
+  border-radius: 0;            /* straight top line, no curved corners */
 }
 
 .about-document__intro {
@@ -3865,10 +3866,14 @@ body.front-page #hub .article-card h3 {
   }
 }
 
-/* Hub: no curved top line above the News section */
+/* Hub: straight (non-curved) top lines on collection sections */
+.hub-collection {
+  border-radius: 0;
+}
+
+/* Hub: no top line above the News section */
 .hub-collection#news {
   border-top: 0;
-  border-radius: 0;
 }
 
 /* Works page: alignment and spacing match the Hub page */
@@ -3888,4 +3893,206 @@ body.front-page #hub .article-card h3 {
 body.works-page .works-archive,
 body.works-page .works-section.works-archive {
   padding: 34px 0 8px;       /* same as .hub-collection: content starts at the page edge */
+}
+
+/* Works & Hub: page intros share one height so the first section starts at the same point */
+@media (min-width: 761px) {
+  .hub-landing,
+  .works-page .works-hero {
+    min-height: 301px;       /* Hub intro height (label + 2-line title + Article/News links), no bottom padding */
+    align-content: start;    /* keep the label and title at the top of the taller intro */
+  }
+}
+
+/* Works: archive label sits on the bottom line of its header, like the Hub's ARTICLE label */
+.works-archive__heading .section-label {
+  margin: 0;
+}
+
+/* Works: straight top line above PROJECT ARCHIVE, same as the Hub's ARTICLE section */
+body.works-page .works-section.works-archive {
+  border-top: 1px solid rgba(30, 26, 22, 0.12);
+  border-radius: 0;
+}
+
+/* ==========================================================
+   Works: filter / sort bar in the page intro, as pill boxes
+   (same place and look as the Hub's Article / News links)
+   ========================================================== */
+.works-hero {
+  position: relative;
+  z-index: 5;                /* dropdowns open above the archive below */
+}
+
+.works-hero .works-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  flex-direction: row;           /* overrides the old column layout under 1100px */
+  justify-content: flex-start;   /* one row from the left, like the Hub links */
+  gap: 12px;
+  padding: 0;
+  border: 0;
+}
+
+.works-hero .works-filter-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.works-hero .works-filter-group,
+.works-hero .works-filter-group.is-open {
+  position: relative;
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.works-hero .works-filter-group__toggle,
+.works-hero .works-sort,
+.works-hero .works-clear {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  width: auto;
+  padding: 10px 16px;
+  border: 1px solid rgba(30, 26, 22, 0.16);
+  border-radius: 999px;
+  background: #fff;
+  color: #433b35;
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.works-hero .works-filter-group__toggle:hover,
+.works-hero .works-filter-group__toggle:focus-visible,
+.works-hero .works-sort:hover,
+.works-hero .works-sort:focus-within,
+.works-hero .works-clear:hover,
+.works-hero .works-clear:focus-visible {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: rgba(30, 26, 22, 0.32);
+  color: #433b35;
+  transform: translateY(-1px);
+}
+
+.works-hero .works-filter-group__toggle.is-open {
+  border-color: #1e1a16;
+}
+
+.works-hero .works-filter-group__toggle .works-filter-group__label {
+  color: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+/* arrow points down when closed, up when open */
+.works-hero .works-filter-group__icon {
+  color: inherit;
+  font-size: 0.95rem;
+  transform: rotate(180deg);
+}
+
+.works-hero .works-filter-group__toggle.is-open .works-filter-group__icon {
+  transform: rotate(0deg);
+}
+
+/* dropdown panel under each pill */
+.works-hero .works-filter-list {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  width: max-content;
+  max-width: min(420px, calc(100vw - 40px));
+  padding: 14px;
+  border: 1px solid rgba(30, 26, 22, 0.12);
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 14px 34px rgba(30, 26, 22, 0.1);
+  gap: 8px;
+}
+
+.works-hero .works-filter {
+  padding: 8px 14px;
+  font-size: 0.88rem;
+}
+
+.works-hero .works-toolbar__meta {
+  flex-direction: row;
+  align-items: center;
+  width: auto;
+  gap: 12px;
+}
+
+.works-hero .works-sort span {
+  color: rgba(30, 26, 22, 0.56);
+  font-size: 0.72rem;
+}
+
+.works-hero .works-sort select {
+  color: #433b35;
+  font-size: 0.9rem;
+  letter-spacing: 0;
+}
+
+.works-hero .works-clear {
+  color: rgba(30, 26, 22, 0.56);
+}
+
+@media (max-width: 760px) {
+  .works-hero .works-toolbar,
+  .works-hero .works-toolbar__meta {
+    flex-direction: row;
+    gap: 8px;
+  }
+
+  .works-hero .works-filter-groups {
+    gap: 8px;
+  }
+
+  .works-hero .works-sort,
+  .works-hero .works-clear {
+    width: auto;
+  }
+}
+
+/* Works: filter bar sits one title-line lower, as if the title had two lines like the Hub's,
+   so it lines up with the Hub's Article / News links */
+@media (min-width: 761px) {
+  .works-hero .works-toolbar {
+    margin-top: calc(clamp(2.2rem, 5vw, 3.5rem) * 1.152);   /* = one line of the h1 */
+  }
+}
+
+/* Hub & Works: space between the intro buttons and the first section line halved (102px -> 51px) */
+.hub-landing,
+.works-page .works-hero {
+  padding-bottom: 0;         /* was 42px */
+}
+
+.hub-page > .hub-landing + .hub-collection,
+body.works-page .works-hero + .works-archive {
+  margin-top: 25px;          /* was 34px; with the 26px row gap = 51px */
+}
+
+/* Works: no line under the PROJECT ARCHIVE header (like the Hub's ARTICLE header) */
+.works-archive__heading {
+  padding-bottom: 0;         /* was 22px */
+  border-bottom: 0;
+}
+
+/* Works: header-to-cards space = 26px, same as the Hub's ARTICLE header */
+body.works-page .works-section.works-archive {
+  gap: 26px;                 /* was 30px */
+}
+
+/* Works list view: rows start right under the column header, as on the Hub */
+body.works-page .works-archive[data-board-view="list"] .board-head + .board-list {
+  margin-top: -26px;         /* cancels the section's 26px row gap */
 }

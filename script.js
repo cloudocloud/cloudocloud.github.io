@@ -794,11 +794,39 @@ function setupWorksFilterAccordions() {
 
     trigger.addEventListener("click", () => {
       const isOpen = trigger.getAttribute("aria-expanded") === "true";
+      closeWorksFilterAccordions(trigger);
       trigger.setAttribute("aria-expanded", isOpen ? "false" : "true");
       trigger.classList.toggle("is-open", !isOpen);
       group.classList.toggle("is-open", !isOpen);
       panel.hidden = isOpen;
     });
+  });
+
+  // Dropdowns: close on a click outside a filter group, or on Escape
+  document.addEventListener("click", (event) => {
+    if (!event.target.closest(".works-filter-group")) {
+      closeWorksFilterAccordions();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape") {
+      closeWorksFilterAccordions();
+    }
+  });
+}
+
+function closeWorksFilterAccordions(except) {
+  worksAccordionTriggers.forEach((trigger) => {
+    if (trigger === except || trigger.getAttribute("aria-expanded") !== "true") {
+      return;
+    }
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.classList.remove("is-open");
+    trigger.closest(".works-filter-group")?.classList.remove("is-open");
+    if (trigger.nextElementSibling) {
+      trigger.nextElementSibling.hidden = true;
+    }
   });
 }
 
