@@ -6,10 +6,10 @@ date: 2026-10-22
 title: 새도시캠퍼스 1주차 | 이야기가 있는 도시, 사람들로 채워진 장면들
 subtitle: Sedosi Campus 1st Week | Stories in the City, People in Every Scene
 subtitle_inline: false
-kicker: Review
+kicker: Sedosi Campus / Review
 seo_title: ''
 card:
-  tag: Sedosi Campus / Review
+  tag: Review
   summary: 새도시캠퍼스 1기 리뷰
   image: ''
   alt: Sedosi Campus 1st
