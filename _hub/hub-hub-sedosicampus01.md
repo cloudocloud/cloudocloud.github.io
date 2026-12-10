@@ -1,5 +1,5 @@
 ---
-url_name: hub-sedosicampus01
+url_name: sedosicampus01
 section: articles
 published: true
 date: 2026-10-22
