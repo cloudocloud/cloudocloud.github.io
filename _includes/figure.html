@@ -1,4 +1,6 @@
 {%- assign f = include.f -%}
+{%- comment -%} alt text: the old 사진 설명 if a post still has one, otherwise the caption {%- endcomment -%}
+{%- assign f_alt = f.alt | default: f.caption | markdownify | strip_html | strip -%}
 {%- assign variant = include.variant | default: f.width | default: "full" -%}
 {%- if variant == "wide" -%}
   {%- assign fig_class = "article-page__hero" -%}
@@ -10,9 +12,9 @@
 {%- if include.plain -%}{%- assign fig_class = nil -%}{%- endif -%}
 <figure{% if fig_class %} class="{{ fig_class }}"{% endif %}>
   {%- if f.video %}
-  <video src="{{ f.video }}"{% if f.image %} poster="{{ f.image }}"{% endif %} controls muted playsinline preload="metadata" aria-label="{{ f.alt | escape }}"></video>
+  <video src="{{ f.video }}"{% if f.image %} poster="{{ f.image }}"{% endif %} controls muted playsinline preload="metadata" aria-label="{{ f_alt | escape }}"></video>
   {%- else %}
-  <img{% unless include.lazy == false %} loading="lazy"{% endunless %} src="{{ f.image }}" alt="{{ f.alt | escape }}" />
+  <img{% unless include.lazy == false %} loading="lazy"{% endunless %} src="{{ f.image }}" alt="{{ f_alt | escape }}" />
   {%- endif %}
   {%- if f.caption %}
   <figcaption>{{ f.caption | markdownify | remove: "<p>" | remove: "</p>" | strip }}</figcaption>
