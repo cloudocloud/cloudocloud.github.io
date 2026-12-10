@@ -18,8 +18,8 @@ meta:
     value: '[원문 링크(Read Original Article)](https://blog.naver.com/sedosi/224475638223){:target="_blank" rel="noopener"}'
 cover:
   image: /Images/uploads/IMG_5153.jpeg
+  caption: 새도시캠퍼스 첫 시간 Photo by Sungwoo Choi
   alt: 새도시캠퍼스 1번째 만남
-  caption: Photo by Sungwoo Choi
   video: ''
 page_class: article-page--chosimheon
 blocks:
