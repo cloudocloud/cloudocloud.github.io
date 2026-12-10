@@ -4096,3 +4096,54 @@ body.works-page .works-section.works-archive {
 body.works-page .works-archive[data-board-view="list"] .board-head + .board-list {
   margin-top: -26px;         /* cancels the section's 26px row gap */
 }
+
+/* Footer: brand name shown as written (lowercase cloud.o.cloud), same Pretendard font */
+.footer-kicker {
+  font-size: 0.887rem;       /* 0.82rem + 3%, then + 5% */
+  text-transform: none;
+  letter-spacing: 0.02em;
+}
+
+/* Footer: cloud.o.cloud and the tagline on one line (desktop; mobile keeps two centered lines) */
+@media (min-width: 761px) {
+  .site-footer__lead {
+    display: flex;
+    flex-wrap: wrap;         /* drops to two lines only when there is no room */
+    align-items: baseline;
+    gap: 6px 14px;
+  }
+
+  .footer-title {
+    max-width: none;
+  }
+}
+
+/* Footer (desktop): copyright sits under the cloud.o.cloud line, icons stay on the right.
+   Mobile keeps the original order: name, tagline, icons, copyright. */
+@media (min-width: 761px) {
+  .site-footer {
+    row-gap: 2pt;            /* space between the cloud.o.cloud line and the copyright */
+  }
+
+  .site-footer__meta {
+    display: contents;       /* lets the icons and copyright be placed on the footer grid */
+  }
+
+  .site-footer__lead {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .footer-logo-row {
+    grid-column: 2;
+    grid-row: 1 / span 2;
+    justify-self: end;
+  }
+
+  .footer-copyright {
+    grid-column: 1;
+    grid-row: 2;
+    margin: 0;               /* drop the browser's default paragraph margin (~12px) */
+    text-align: left;
+  }
+}
