@@ -12,7 +12,7 @@
             >
               {%- assign img = c.image | default: p.cover.image -%}
               {%- assign alt = c.alt | default: p.cover.alt -%}
-              {% if c.video %}
+              {% if c.video and c.video != "" %}
               <video class="article-card__image{% if c.align_left %} article-card__image--align-left{% endif %}" src="{{ c.video }}" poster="{{ img }}" muted playsinline preload="metadata" aria-label="{{ alt | escape }}"></video>
               {%- else %}
               <img loading="lazy" class="article-card__image{% if c.align_left %} article-card__image--align-left{% endif %}" src="{{ img }}" alt="{{ alt | escape }}" />

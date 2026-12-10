@@ -30,7 +30,7 @@ layout: default
           </div>
           {% endif %}
         </header>
-        {% if page.cover.image or page.cover.video %}
+        {% if page.cover.image and page.cover.image != "" %}
           {% assign cover = page.cover %}
           {% include figure.html f=cover variant="wide" lazy=false %}
         {% endif %}
